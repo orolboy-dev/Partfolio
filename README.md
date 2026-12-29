@@ -1,70 +1,66 @@
-# Getting Started with Create React App
+# O‘rolboy Jumanazarov — Full-Stack Developer Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A personal developer portfolio built with **React**, **Tailwind CSS**, **Framer Motion**, **React Icons**, and **EmailJS**, designed around a dark forest-green and lime aesthetic (`#101713`, `#15211A`, and `#CCFF6E`).
 
-## Available Scripts
+## Highlights & Interactive Features
 
-In the project directory, you can run:
+- **About Me Terminal (`src/components/sections/About.js`)**: Presents background and engineering experience inside a styled terminal window with a live typewriter animation, blinking cursor, and controls to skip or replay the typing sequence.
+- **Tech Stack Grid (`src/components/sections/Skills.js` & `src/components/ui/SkillCard.js`)**: Organizes `FRONTEND`, `BACKEND`, and `TOOLS` categories using real technology icons from `react-icons/si` with hover highlights and item counts.
+- **Stacked Project Cards (`src/components/sections/Projects.js` & `src/components/ui/ProjectCard.js`)**: Uses sticky positioning (`top` offsets) so project cards layer smoothly over one another while scrolling, displaying numbered indices (`01`, `02`, ...), tags, previews, and external links.
+- **Contact Form Integration**: Connects visitor messages directly to EmailJS using environment variables.
+- **Bilingual Support**: Switches between Uzbek (`uz`) and English (`en`) content across sections via `LanguageContext`.
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Frontend**: React, React Router DOM, Tailwind CSS, Framer Motion
+- **Icons**: React Icons (`react-icons/si`, `react-icons/fa`), Lucide React
+- **Backend & Tooling**: Node.js, Express.js, Git, GitHub, Postman
+- **Email Service**: `@emailjs/browser`
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Getting Started
 
-### `npm test`
+1. **Install dependencies**
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+   ```bash
+   npm install
+   npm install @emailjs/browser react-icons lucide-react
+   ```
 
-### `npm run build`
+2. **Configure environment variables**
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+   Create a `.env` file in the project root (`package.json` level) with your EmailJS public and template identifiers (never place your EmailJS Private Key in `.env` or client code):
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+   ```env
+   REACT_APP_EMAILJS_PUBLIC_KEY=your_public_key
+   REACT_APP_EMAILJS_SERVICE_ID=your_service_id
+   REACT_APP_EMAILJS_TEMPLATE_ID=your_template_id
+   ```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+3. **Start the development server**
 
-### `npm run eject`
+   ```bash
+   npm start
+   ```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Project Structure
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```text
+src/
+├── components/
+│   ├── sections/
+│   │   ├── About.js
+│   │   ├── Projects.js
+│   │   └── Skills.js
+│   └── ui/
+│       ├── Button.js
+│       ├── ProjectCard.js
+│       ├── Reveal.js
+│       ├── SectionHeading.js
+│       └── SkillCard.js
+├── context/
+│   └── LanguageContext.js
+├── data/
+│   ├── projects.js
+│   └── skills.js
+└── App.js
+```
